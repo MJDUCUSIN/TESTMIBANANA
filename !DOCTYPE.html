@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para Tú 💛</title>
+<style>
+body {
+  background: #ffe84d;
+  font-family: Comic Sans MS, cursive;
+  text-align: center;
+  padding: 40px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 500px;
+  margin: auto;
+  position: relative;
+}
+
+h1 { color: #ffcc00; }
+
+/* Buttons */
+button {
+  background: #ffcc00;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Hidden content */
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+/* Falling hearts */
+.heart {
+  position: fixed;
+  width: 25px;
+  height: 25px;
+  background: red;
+  transform: rotate(45deg);
+  top: -50px;
+  z-index: 9999;
+  animation: fall 4s linear forwards;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: red;
+  border-radius: 50%;
+}
+.heart::before { top: -12.5px; left: 0; }
+.heart::after { left: 12.5px; top: 0; }
+
+@keyframes fall {
+  0% { top: -50px; transform: rotate(45deg) translateX(0);}
+  100% { top: 100vh; transform: rotate(45deg) translateX(100px);}
+}
+
+/* Centered Minion GIF */
+.minion-gif {
+  width: 150px;
+  margin-bottom: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Bello, Chica 💛</h1>
+
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnlxdmloa2g1ZnFsc2dhaWR6MjI5N2E5ZDBhZ3lhNzIwMmNzMXRmdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/c4ijLLteGHcas/giphy.gif" 
+     class="minion-gif" alt="Minion waving">
+
+<button onclick="showMessage()">Click Me 🍌</button>
+
+<div id="message" class="hidden">
+<p id="minionText">
+Papagena tu la bella con la mi bananaaa 💛<br><br>
+Me want you, mucho grande, Mi corazón<br>
+Bee-do bee-do! Mi corazón boom boom!<br>
+Underwear, mi love youuuu<br>
+forever-ever!<br><br>
+Tú go homey home 💛<br>
+Chicha no kung fu por smoochie scmoochie? 😘🍌
+</p>
+
+<button id="translateBtn">Translate 🌎</button>
+
+<div id="buttons">
+  <button id="yesBtn">Yes 💛</button>
+  <button id="noBtn">No 😭</button>
+</div>
+</div>
+</div>
+
+<!-- Minions YMCA tune -->
+<audio id="minionTune" src="https://drive.google.com/uc?export=download&id=128fiRlKSFXL7IK4ciiV4BwCh0p6sLbL6"></audio>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+}
+
+// Buttons logic
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const translateBtn = document.getElementById("translateBtn");
+const minionText = document.getElementById("minionText");
+
+let noScale = 1;
+let yesScale = 1;
+let translated = false;
+
+// No button shrinks
+noBtn.addEventListener("click", () => {
+  noScale -= 0.2;
+  if (noScale <= 0.2) noBtn.style.display = "none";
+  else noBtn.style.transform = `scale(${noScale})`;
+  yesScale += 0.2;
+  yesBtn.style.transform = `scale(${yesScale})`;
+});
+
+// Yes button: spawn falling hearts
+yesBtn.addEventListener("click", () => {
+  const tune = document.getElementById("minionTune");
+  tune.play();
+
+  // Spawn 50 hearts
+  for(let i=0;i<50;i++){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (3 + Math.random()*2) + "s";
+    heart.style.width = heart.style.height = (15 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+
+  yesBtn.style.transform = "scale(2)";
+});
+
+// Translate button toggles text
+translateBtn.addEventListener("click", () => {
+  if(!translated){
+    minionText.innerHTML = `
+Hello girl.
+You are so beautiful my banana.
+I want you very much with all my heart.<br>
+My heart goes crazy.
+I swear I love you forever-ever.<br>
+When you go home, can we go on a date? 😘🍌`;
+    translateBtn.textContent = "Minionese 🍌";
+    translated = true;
+  } else {
+    minionText.innerHTML = `
+Papagena tu la bella con la mi bananaaa 💛<br><br>
+Me want you, mucho grande, Mi corazón<br>
+Bee-do bee-do! Mi corazón boom boom!<br>
+Underwear, mi love youuuu<br>
+forever-ever!<br><br>
+Tú go homey home 💛<br>
+Chicha no kung fu por smoochie scmoochie? 😘🍌`;
+    translateBtn.textContent = "Translate 🌎";
+    translated = false;
+  }
+});
+</script>
+
+</body>
+</html>
